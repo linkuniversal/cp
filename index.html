@@ -1,1 +1,1277 @@
-CP
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>CP · Community Manager &amp; Ventas | Soluciones Digitales</title>
+    <meta name="description" content="Páginas web interactivas, catálogos en línea y herramientas digitales de alto rendimiento · CP Community Manager &amp; Ventas.">
+    
+    <meta name="theme-color" content="#FC5992">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23F9E9E2' stroke='%23FC5992' stroke-width='4'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-size='40' font-family='Georgia, serif' font-weight='900' fill='%23790041'>CP</text></svg>" type="image/svg+xml">
+
+    <!-- FUENTES CORPORATIVAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-pink: #FC5992;
+            --brand-pink-mid: #F33E82;
+            --brand-pink-soft: #FBAEC6;
+            --brand-pink-dust: #E59AB8;
+            --brand-pink-warm: #F76F99;
+            --brand-pink-rose: #E05187;
+            --brand-pink-glow: rgba(252, 89, 146, 0.38);
+            --brand-pink-deep: #790041;
+            --brand-white: #FFFFFF;
+
+            --bg-base: #F9E9E2;
+            --bg-card: #FFFFFF;
+            --border-card: rgba(224, 81, 135, 0.32);
+
+            --text-main: #381A2D;
+            --text-muted: #6A3E57;
+            --text-light: #8A5D76;
+
+            --shadow-card: 0 3px 14px -2px rgba(121, 0, 65, 0.08), 0 1px 3px rgba(56, 26, 45, 0.03);
+            --spring: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background-color: var(--bg-base);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 12px 36px;
+            overflow-x: hidden;
+            position: relative;
+            letter-spacing: -0.015em;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* FONDOS AMBIENTALES CON PALETA CP (#F9E9E2 + FUCSIAS ACUARELA) */
+        .ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 12%, #FFF9F7 0%, #F9E9E2 48%, #F4D8CE 100%);
+            overflow: hidden;
+            pointer-events: none;
+            transform: translateZ(0);
+        }
+
+        .spring-spotlight {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 780px;
+            height: 650px;
+            background: radial-gradient(ellipse at 50% 30%, rgba(252, 89, 146, 0.24) 0%, rgba(251, 174, 198, 0.28) 45%, transparent 75%);
+            filter: blur(80px);
+        }
+
+        .summer-sun-glow {
+            position: absolute;
+            bottom: -140px;
+            right: -100px;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(247, 111, 153, 0.24) 0%, rgba(229, 154, 184, 0.18) 50%, transparent 80%);
+            filter: blur(85px);
+        }
+
+        .stencil-pattern {
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            opacity: 0.10;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='130' viewBox='0 0 220 130'%3E%3Ctext x='24' y='72' font-family='Georgia, serif' font-weight='700' font-size='44' fill='%23E05187'%3ECP%3C/text%3E%3Cpath d='M138 34 Q141 44 151 47 Q141 50 138 60 Q135 50 125 47 Q135 44 138 34 Z' fill='%23FC5992'/%3E%3Ccircle cx='182' cy='92' r='5' fill='%23E59AB8'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 185px 110px;
+            transform: rotate(-14deg);
+            animation: patternDrift 45s infinite linear;
+        }
+
+        @keyframes patternDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 555px 330px; }
+        }
+
+        .hub-container {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2;
+            min-width: 0;
+        }
+
+        /* BARRA DE IDIOMA */
+        .lang-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.2px solid var(--border-card);
+            border-radius: 999px;
+            padding: 3.5px 8px;
+            box-shadow: 0 2px 10px rgba(121, 0, 65, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            flex-wrap: nowrap;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .lang-badge-hint {
+            font-size: 0.70rem;
+            font-weight: 800;
+            color: var(--brand-pink-deep);
+            text-transform: uppercase;
+            padding-left: 6px;
+            padding-right: 3px;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .lang-switch-pills {
+            display: flex;
+            gap: 2.5px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s var(--spring);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--brand-pink) 0%, var(--brand-pink-mid) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px var(--brand-pink-glow);
+        }
+
+        /* CABECERA */
+        .brand-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 0;
+            width: 100%;
+        }
+
+        .logo-wrapper {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-base);
+            filter: drop-shadow(0 8px 18px rgba(243, 62, 130, 0.22));
+            border: 3px solid #FFFFFF;
+            animation: softCoinFlip 7s infinite ease-in-out;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+
+        @keyframes softCoinFlip {
+            0%, 50%, 100% { transform: rotateY(0deg); }
+            25% { transform: rotateY(18deg); }
+            75% { transform: rotateY(-18deg); }
+        }
+
+        .brand-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.3rem, 6vw, 1.55rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-title span { color: var(--brand-pink-deep); }
+
+        .brand-subtitle {
+            font-size: clamp(0.74rem, 3.2vw, 0.80rem);
+            line-height: 1.42;
+            color: var(--text-muted);
+            font-weight: 500;
+            max-width: 420px;
+            word-break: break-word;
+        }
+
+        .brand-subtitle strong { color: var(--brand-pink-deep); font-weight: 800; }
+        .brand-subtitle .subtitle-dark { color: var(--text-main); font-weight: 700; }
+        .brand-subtitle em { font-style: italic; }
+
+        .section-header-banner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 11px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FDF0EB 100%);
+            border: 1.2px solid var(--border-card);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(121, 0, 65, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            width: 100%;
+        }
+
+        .section-check-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background: linear-gradient(135deg, var(--brand-pink-deep) 0%, var(--brand-pink) 100%);
+            color: #FFFFFF;
+            border-radius: 7px;
+            box-shadow: 0 2px 5px var(--brand-pink-glow);
+            flex-shrink: 0;
+        }
+
+        .section-check-badge svg {
+            width: 13px;
+            height: 13px;
+            stroke-width: 3;
+            stroke: currentColor;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(0.78rem, 3.5vw, 0.88rem);
+            font-weight: 800;
+            color: var(--brand-pink-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==========================================================================
+           TARJETAS DE ÉLITE: HOVER SUTIL (APENAS SE LEVANTAN) Y CERO BLOQUEO 3D
+           ========================================================================== */
+        .software-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .software-card-item {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            --card-accent-rgb: 252, 89, 146;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px 10px 11px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            min-height: 64px;
+            width: 100%;
+            transition: transform 0.22s var(--spring), box-shadow 0.22s ease, border-color 0.2s ease;
+        }
+
+        /* FOCO SPOTLIGHT SEGUIDOR SUAVIZADO */
+        .software-card-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                210px circle at var(--mouse-x) var(--mouse-y),
+                rgba(var(--card-accent-rgb), 0.09),
+                transparent 72%
+            );
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 1;
+        }
+
+        .software-card-item:hover::before,
+        .software-card-item.is-touched::before {
+            opacity: 1;
+        }
+
+        .software-card-item:hover {
+            transform: translateY(-2.5px);
+            box-shadow: 0 9px 22px -4px rgba(121, 0, 65, 0.14), 0 0 10px rgba(var(--card-accent-rgb), 0.08);
+        }
+
+        .software-card-item:active {
+            transform: scale(0.985);
+            transition: transform 0.09s ease;
+        }
+
+        /* FICHA CATEGORÍA */
+        .soft-cat-badge-corner {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.54rem;
+            font-weight: 800;
+            padding: 2.5px 8.5px 3px 8px;
+            border-bottom-left-radius: 8px;
+            border-top-right-radius: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-left: 1px solid;
+            border-bottom: 1px solid;
+            line-height: 1.15;
+            z-index: 3;
+            max-width: 58%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.22s var(--spring);
+        }
+
+        .software-card-item:hover .soft-cat-badge-corner {
+            transform: translateY(-0.5px);
+        }
+
+        .soft-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+            z-index: 2;
+        }
+
+        /* RECUADRO NUMÉRICO */
+        .project-logo-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 10px;
+            border: 1.3px solid;
+            transition: transform 0.24s var(--spring), box-shadow 0.24s ease;
+            overflow: hidden;
+            padding: 2px;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            flex-shrink: 0;
+        }
+
+        .software-card-item:hover .project-logo-box {
+            transform: scale(1.06) rotate(-2deg);
+            box-shadow: 0 4px 10px rgba(var(--card-accent-rgb), 0.20);
+        }
+
+        .project-logo-box img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .project-index-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.2s ease;
+        }
+
+        .software-card-item:hover .project-index-num {
+            transform: scale(1.04);
+        }
+
+        .soft-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+            min-width: 0;
+            flex: 1;
+            padding-right: 30px;
+            z-index: 2;
+        }
+
+        .soft-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: -0.01em;
+            margin-top: 1px;
+            transition: transform 0.22s var(--spring);
+        }
+
+        .software-card-item:hover .soft-name {
+            transform: translateX(1.5px);
+        }
+
+        .soft-tag {
+            font-size: 0.71rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.28;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* BOTÓN SUGESTIVO TÁCTIL */
+        .suggestive-touch-btn {
+            position: absolute;
+            bottom: 7px;
+            right: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            min-width: 25px;
+            border-radius: 50%;
+            border: 1.2px solid;
+            box-shadow: 0 1.5px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.22s var(--spring);
+            z-index: 2;
+        }
+
+        .suggestive-touch-btn svg {
+            width: 12px;
+            height: 12px;
+            display: block;
+            transition: transform 0.22s var(--spring);
+        }
+
+        .software-card-item:hover .suggestive-touch-btn {
+            transform: scale(1.13);
+        }
+
+        .software-card-item:hover .suggestive-touch-btn svg {
+            transform: translate(1px, -1px);
+        }
+
+        /* BOTÓN DESTACADO WHATSAPP CON DESTELLO LUMÍNICO */
+        .cta-box-wsp {
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--brand-pink) 0%, var(--brand-pink-mid) 50%, var(--brand-pink-deep) 100%);
+            color: #FFFFFF;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(0.84rem, 3.6vw, 0.95rem);
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 22px var(--brand-pink-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: transform 0.22s var(--spring), box-shadow 0.22s ease;
+            transform: translateZ(0);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box-wsp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(121, 0, 65, 0.42);
+        }
+
+        .cta-box-wsp::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -80%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(
+                90deg, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 0.38) 50%, 
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(26deg);
+            pointer-events: none;
+            animation: shimmerGlow 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes shimmerGlow {
+            0%   { left: -80%; opacity: 0; }
+            10%  { opacity: 1; }
+            35%  { left: 160%; opacity: 0; }
+            100% { left: 160%; opacity: 0; }
+        }
+
+        .cta-box-wsp svg {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            flex-shrink: 0;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box-wsp span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* BOTÓN INFERIOR INSTAGRAM / CARO P. (EDITABLE EN CARO_CONFIG) */
+        .btn-back-hub {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9.5px 15px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1.2px solid var(--border-card);
+            color: var(--brand-pink-deep);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(121, 0, 65, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.20s var(--spring);
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-back-hub:hover {
+            background: #FFFFFF;
+            border-color: var(--brand-pink);
+            color: var(--brand-pink-mid);
+            transform: translateY(-1px);
+        }
+
+        /* FOOTER */
+        .hub-footer {
+            margin-top: 4px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .footer-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--brand-pink-deep);
+            background: rgba(255, 255, 255, 0.90);
+            border: 1.2px solid var(--border-card);
+            padding: 4px 12px;
+            border-radius: 999px;
+            box-shadow: 0 2px 5px rgba(121, 0, 65, 0.06);
+        }
+
+        .footer-legal {
+            font-size: 0.66rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        @media (max-width: 395px) {
+            .lang-hint-text { display: none; }
+            .lang-badge-hint { padding-left: 4px; padding-right: 0; }
+            .lang-btn { padding: 3.5px 7px; font-size: 0.69rem; }
+        }
+
+        @media (max-width: 350px) {
+            .software-card-item { padding: 8px 8px; }
+            .project-logo-box { width: 32px; height: 32px; min-width: 32px; padding: 2px; border-radius: 8px; }
+            .project-index-num { font-size: 0.78rem; }
+            .soft-meta { padding-right: 22px; }
+            .soft-name { font-size: 0.85rem; }
+            .soft-tag { font-size: 0.66rem; -webkit-line-clamp: 1; }
+            .soft-cat-badge-corner { font-size: 0.48rem; padding: 2px 6px; max-width: 50%; }
+            .suggestive-touch-btn { width: 22px; height: 22px; min-width: 22px; bottom: 5px; right: 6px; }
+            .cta-box-wsp { padding: 11px 12px; font-size: 0.80rem; gap: 8px; }
+            .cta-box-wsp svg { width: 26px; height: 26px; min-width: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FONDO AMBIENTAL -->
+    <div class="ambient-canvas">
+        <div class="spring-spotlight"></div>
+        <div class="summer-sun-glow"></div>
+        <div class="stencil-pattern"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="hub-container">
+
+        <!-- BARRA DE IDIOMA -->
+        <nav class="lang-nav-bar" aria-label="Idioma">
+            <span class="lang-badge-hint" id="uiLangHint"><span aria-hidden="true">🌐</span><span class="lang-hint-text" id="uiLangHintText">Idioma</span></span>
+            <div class="lang-switch-pills">
+                <button type="button" class="lang-btn active" onclick="setLanguage('es')" id="btnLangEs">ES</button>
+                <button type="button" class="lang-btn" onclick="setLanguage('pt')" id="btnLangPt">PT</button>
+                <button type="button" class="lang-btn" onclick="setLanguage('en')" id="btnLangEn">EN</button>
+            </div>
+        </nav>
+
+        <!-- CABECERA -->
+        <header class="brand-header">
+            <div class="logo-wrapper">
+                <img
+                    src="./logo_CP_fucsia.webp"
+                    alt="CP · Community Manager &amp; Ventas"
+                    onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://raw.githubusercontent.com/linkuniversal/cp/main/logo_CP_fucsia.webp';}"
+                >
+            </div>
+            
+            <h1 class="brand-title">Soluciones <span>Digitales</span></h1>
+            <p class="brand-subtitle" id="uiSubtitle">
+                Reemplazamos tu <strong>Linktree</strong> con un link <span class="subtitle-dark">100% tuyo y personalizado</span> a medida: <em>con tus propios colores, botones, fotos, WhatsApp directo, mapas, cartas / turnos / servicios, música, y todo lo que quieras poner, ¡sin límites!</em>
+            </p>
+        </header>
+
+        <!-- SECCIÓN DE ENLACES -->
+        <section style="display:flex; flex-direction:column; gap:8.5px; width: 100%;">
+            <div class="section-header-banner">
+                <span class="section-check-badge" title="Solución Recomendada">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="section-title" id="t_sec_title">Reemplazamos tu Linktree</span>
+            </div>
+
+            <!-- CONTENEDOR DINÁMICO DE TARJETAS -->
+            <div class="software-cards-list" id="cardsListContainer"></div>
+        </section>
+
+        <!-- BOTÓN PRINCIPAL WHATSAPP (+54 9 11 3135-4533) -->
+        <a href="https://wa.me/5491131354533?text=%C2%A1Hola!%20Quiero%20reemplazar%20mi%20Linktree%20y%20crear%20mi%20link%20100%25%20personalizado." target="_blank" rel="noopener noreferrer" class="cta-box-wsp" id="btnWspCta">
+            <svg viewBox="0 0 125.49 126.53" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#FFFFFF">
+                    <path d="M0,126.53c.49-1.47.96-2.86,1.42-4.24,1.85-5.5,3.7-11,5.54-16.5,1.32-3.92,2.64-7.84,3.93-11.77.09-.26,0-.65-.13-.9-2.26-3.87-4.11-7.93-5.51-12.19-1.28-3.9-2.11-7.9-2.63-11.97-.47-3.64-.56-7.3-.33-10.95.39-6.21,1.65-12.26,3.87-18.1,3.77-9.89,9.68-18.26,17.71-25.16,5.32-4.57,11.27-8.1,17.81-10.63,4.47-1.73,9.07-3,13.84-3.5C58.49.3,61.48.05,64.47,0c3.59-.05,7.16.4,10.7,1.05,5.44,1,10.63,2.73,15.61,5.14,6.82,3.31,12.82,7.74,18.01,13.25,5.14,5.47,9.15,11.68,12.03,18.62,1.71,4.1,2.98,8.33,3.72,12.7.45,2.65.69,5.34.85,8.02.14,2.27.13,4.56-.01,6.83-.26,4.07-.88,8.08-1.95,12.03-1.95,7.23-5.09,13.88-9.45,19.97-4.23,5.91-9.34,10.91-15.33,15.01-6.77,4.63-14.18,7.79-22.22,9.47-3.39.71-6.83,1.05-10.29,1.21-4.4.21-8.76-.12-13.08-.87-4.21-.73-8.34-1.85-12.27-3.55-2.11-.91-4.16-1.96-6.25-2.9-.34-.15-.82-.2-1.16-.09-3.93,1.24-7.84,2.52-11.76,3.78-7.03,2.25-14.05,4.49-21.08,6.74-.14.04-.28.07-.53.12ZM15.71,111.01c.38-.07.63-.1.87-.17,1.57-.5,3.13-1,4.69-1.51,4.54-1.46,9.09-2.91,13.63-4.38.46-.15.81-.1,1.23.15,1.19.74,2.4,1.45,3.64,2.11,6.84,3.7,14.18,5.61,21.92,5.99,3.09.15,6.16-.05,9.23-.46,5.53-.73,10.78-2.36,15.75-4.83,7.65-3.81,14.01-9.19,19.01-16.14,4.49-6.25,7.47-13.14,8.85-20.73.86-4.75,1.1-9.51.62-14.31-.47-4.67-1.49-9.19-3.21-13.56-3.77-9.63-9.86-17.46-18.26-23.48-8.1-5.8-17.17-8.9-27.09-9.51-5.08-.31-10.11.19-15.05,1.43-9.61,2.42-17.88,7.19-24.76,14.32-5.45,5.65-9.43,12.22-11.88,19.7-1.63,4.97-2.49,10.05-2.57,15.28-.07,4.52.44,8.96,1.55,13.33,1.55,6.14,4.14,11.81,7.81,16.97.33.46.4.85.21,1.38-.44,1.19-.82,2.4-1.23,3.61-1.56,4.6-3.11,9.21-4.66,13.81-.09.28-.17.57-.29.98Z"/>
+                    <path d="M80.61,92.56c-2.42-.1-4.44-.61-6.38-1.37-3.85-1.52-7.71-3.03-11.46-4.75-3.75-1.72-7.01-4.22-10.09-6.95-5.47-4.86-9.89-10.58-13.79-16.74-2.29-3.62-4.33-7.32-5.26-11.53-1.59-7.27.38-13.41,5.98-18.35,1.48-1.3,3.26-1.35,5.09-1.19.63.06,1.27.13,1.9.11,1.19-.03,2.05.47,2.51,1.55.59,1.39,1.12,2.8,1.65,4.22,1.16,3.05,2.3,6.1,3.45,9.16.32.87.25,1.69-.18,2.53-1.02,2.02-2.62,3.55-4.16,5.14-1.26,1.29-1.4,1.99-.54,3.56,4.85,8.91,11.84,15.5,21.2,19.53,1.27.55,2.16.39,3.06-.64,1.8-2.04,3.58-4.09,5.33-6.16.69-.81,1.54-.97,2.43-.64,1.25.47,2.46,1.03,3.64,1.65,3.07,1.6,6.08,3.31,9.17,4.87,1.38.7,1.91,1.69,1.63,3.12-.31,1.61-.67,3.21-1.1,4.79-.33,1.23-1.07,2.25-2.01,3.11-2.38,2.19-5.11,3.78-8.3,4.43-1.35.28-2.72.4-3.78.55Z"/>
+                </g>
+            </svg>
+            <span id="uiBtnCta">Crear mi Link Personalizado en WhatsApp ↗</span>
+        </a>
+
+        <!-- BOTÓN INFERIOR INSTAGRAM (EDITABLE EN CARO_CONFIG MÁS ABAJO) -->
+        <a href="https://www.instagram.com/CARO_P_INSTAGRAM/" target="_blank" rel="noopener noreferrer" class="btn-back-hub" id="uiBackHub">
+            Instagram · Caro P. ↗
+        </a>
+
+        <!-- FOOTER -->
+        <footer class="hub-footer">
+            <div class="footer-badge">
+                <span>CP · COMMUNITY MANAGER &amp; VENTAS</span>
+                <span style="color: var(--brand-pink);">✦</span>
+                <span id="uiFooterBadge">SOLUCIONES A MEDIDA</span>
+            </div>
+            <span class="footer-legal">© 2026 CP · Todos los derechos reservados</span>
+        </footer>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           0. ESPACIO PARA EDITAR INSTAGRAM Y TEXTO DE CARO P.
+           (CAMBIÁ AQUÍ EL LINK DE INSTAGRAM Y EL TEXTO DEL BOTÓN)
+           ========================================================= */
+        const CARO_CONFIG = {
+            instagramUrl: "https://www.instagram.com/CARO_P_INSTAGRAM/", // <-- PEGÁ AQUÍ EL NUEVO INSTAGRAM
+            buttonText_es: "Instagram · Caro P. ↗",                      // <-- TEXTO DEL BOTÓN (ESPAÑOL)
+            buttonText_pt: "Instagram · Caro P. ↗",                      // <-- TEXTO DEL BOTÓN (PORTUGUÉS)
+            buttonText_en: "Instagram · Caro P. ↗"                       // <-- TEXTO DEL BOTÓN (INGLÉS)
+        };
+
+        function triggerHapticFeedback() {
+            if (typeof navigator !== 'undefined' && navigator.vibrate) {
+                try { navigator.vibrate(10); } catch (e) {}
+            }
+        }
+
+        /* =========================================================
+           1. DICCIONARIOS DE IDIOMA Y CATEGORÍAS
+           ========================================================= */
+        const TRANSLATIONS = {
+            es: {
+                langHint: "Idioma",
+                title_prefix: "Soluciones ",
+                title_highlight: "Digitales",
+                subtitle: "Reemplazamos tu <strong>Linktree</strong> con un link <span class=\"subtitle-dark\">100% tuyo y personalizado</span> a medida: <em>con tus propios colores, botones, fotos, WhatsApp directo, mapas, cartas / turnos / servicios, música, y todo lo que quieras poner, ¡sin límites!</em>",
+                sec_title: "Reemplazamos tu Linktree",
+                view_web: "Ver Link ↗",
+                btn_cta: "Crear mi Link Personalizado en WhatsApp ↗",
+                back_hub: CARO_CONFIG.buttonText_es,
+                footer_badge: "SOLUCIONES A MEDIDA",
+                wsp_msg: "¡Hola! Quiero reemplazar mi Linktree y crear mi link 100% personalizado."
+            },
+            pt: {
+                langHint: "Idioma",
+                title_prefix: "Soluções ",
+                title_highlight: "Digitais",
+                subtitle: "Substituímos o seu <strong>Linktree</strong> com um link <span class=\"subtitle-dark\">100% seu e personalizado</span> sob medida: <em>com suas próprias cores, botões, fotos, WhatsApp direto, mapas, cardápios / agendamentos / serviços, música e tudo o que você quiser colocar, sem limites!</em>",
+                sec_title: "Substituímos o seu Linktree",
+                view_web: "Ver Link ↗",
+                btn_cta: "Criar meu Link Personalizado no WhatsApp ↗",
+                back_hub: CARO_CONFIG.buttonText_pt,
+                footer_badge: "SOLUÇÕES SOB MEDIDA",
+                wsp_msg: "Olá! Quero substituir meu Linktree e criar meu link 100% personalizado."
+            },
+            en: {
+                langHint: "Language",
+                title_prefix: "Digital ",
+                title_highlight: "Solutions",
+                subtitle: "We replace your <strong>Linktree</strong> with a link <span class=\"subtitle-dark\">100% custom and made for you</span>: <em>your brand colors, buttons, photos, direct WhatsApp, live maps, menus / bookings / services, music, and anything you want to feature, without limits!</em>",
+                sec_title: "We replace your Linktree",
+                view_web: "View Link ↗",
+                btn_cta: "Create my Custom Link on WhatsApp ↗",
+                back_hub: CARO_CONFIG.buttonText_en,
+                footer_badge: "TAILOR-MADE SOLUTIONS",
+                wsp_msg: "Hello! I want to replace my Linktree and create a 100% custom link."
+            }
+        };
+
+        const CATEGORY_TRANSLATIONS = {
+            pt: {
+                "Gastronomía · Carta": "Gastronomia · Cardápio",
+                "Detailing · Vehículos": "Detailing · Veículos",
+                "Turismo": "Turismo",
+                "Café - Pastelería - Plantas": "Café · Confeitaria · Plantas",
+                "Fábrica de Ropa": "Confecção de Roupas",
+                "Servicios florales": "Serviços Florais",
+                "Fábrica de Ropa - Bebé": "Roupas Infantis · Bebê",
+                "Indumentaria - Deco & Home": "Moda · Casa & Decoração",
+                "Viandas caseras saludables": "Marmitas Caseiras Saudáveis",
+                "Fiambrería - Pastas": "Frios & Massas",
+                "Gimnasio profesional": "Academia Profissional",
+                "Peluquería · Turnos": "Salão · Agendamentos",
+                "Alfajores argentinos": "Alfajores Argentinos",
+                "Industria · Refrigeración": "Indústria · Refrigeração",
+                "Industria · Regrigeración": "Indústria · Refrigeração",
+                "Hotelería": "Hotelaria",
+                "Hair Studio · Extensiones": "Hair Studio · Mega Hair"
+            },
+            en: {
+                "Gastronomía · Carta": "Gastronomy · Menu",
+                "Detailing · Vehículos": "Detailing · Vehicles",
+                "Turismo": "Tourism",
+                "Café - Pastelería - Plantas": "Coffee · Pastry · Plants",
+                "Fábrica de Ropa": "Clothing Factory",
+                "Servicios florales": "Floral Services",
+                "Fábrica de Ropa - Bebé": "Baby Clothing Factory",
+                "Indumentaria - Deco & Home": "Fashion · Home & Decor",
+                "Viandas caseras saludables": "Healthy Homemade Meals",
+                "Fiambrería - Pastas": "Deli & Fresh Pasta",
+                "Gimnasio profesional": "Professional Gym",
+                "Peluquería · Turnos": "Hair Salon · Bookings",
+                "Alfajores argentinos": "Argentine Alfajores",
+                "Industria · Refrigeración": "Industry · Refrigeration",
+                "Industria · Regrigeración": "Industry · Refrigeration",
+                "Hotelería": "Hotels & Hospitality",
+                "Hair Studio · Extensiones": "Hair Studio · Extensions"
+            }
+        };
+
+        function normalizeCategoryKey(cat) {
+            return String(cat || '')
+                .trim()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s+/g, ' ');
+        }
+
+        function getLocalizedCategory(originalCat, lang) {
+            if (!originalCat) return '';
+            if (lang === 'es') return originalCat;
+            const dict = CATEGORY_TRANSLATIONS[lang];
+            if (!dict) return originalCat;
+            const clean = originalCat.trim();
+            if (dict[clean]) return dict[clean];
+            const key = Object.keys(dict).find(k => normalizeCategoryKey(k) === normalizeCategoryKey(clean));
+            return key ? dict[key] : originalCat;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[s]);
+        }
+
+        function getBrandLogoHtml(item, hexColor, index) {
+            const numVal = item.num ? String(item.num).padStart(2, '0') : String((index !== undefined ? index + 1 : 1)).padStart(2, '0');
+            if (item.logoUrl) {
+                const safeTitle = escapeHtml(item.title);
+                return `<img src="${escapeHtml(item.logoUrl)}" alt="${safeTitle}" class="project-logo-img" onerror="this.outerHTML='<span class=\\'project-index-num\\' style=\\'color:${hexColor};\\'>${numVal}</span>'" />`;
+            }
+            return `<span class="project-index-num" style="color:${hexColor};">${numVal}</span>`;
+        }
+
+        /* LISTA COMPLETA DE 16 PROYECTOS SINCRONIZADA CON TU SHEETS (CARGA EN 0MS) */
+        const FALLBACK_PROJECTS = [
+            { num: "01", title: "Baldoria Madrid", cat: "Gastronomía · Carta", sub_es: "Menú digital, datos de contacto y minijuego de beneficios", sub_pt: "Menu digital, informações de contato e minijogo de benefícios.", sub_en: "Digital menu, contact information, and benefits minigame", url: "https://onceoncegrafica-1111.github.io/baldoriamadrid/", color: "#FF4757", isDark: false, textColor: "#381A2D", catColor: "#FFFFFF", catBg: "#FF4757", catOpacity: "35", subColor: "#6A3E57", numColor: "#FF4757", logoBg: "#FFFFFF", btnColor: "#FF4757", btnBg: "#FFFFFF", btnOpacity: "90", bgOpacity: "15", borderColor: "#FF4757", borderOpacity: "50", logoUrl: null },
+            { num: "02", title: "Black Center Cars", cat: "Detailing · Vehículos", sub_es: "Mantenimiento estético vehícular, (música y contactos directos)", sub_pt: "Manutenção estética do veículo (música e contatos diretos)", sub_en: "Vehicle aesthetic maintenance (music and direct contacts)", url: "http://www.blackcenter.com.ar/", color: "#FFC700", isDark: true, textColor: "#FFFFFF", catColor: "#FFC700", catBg: "#FFC700", catOpacity: "22", subColor: "#CBD5E1", numColor: "#FFC700", logoBg: "#1A1C23", btnColor: "#FFC700", btnBg: "#232733", btnOpacity: "80", bgOpacity: "100", borderColor: "#FFC700", borderOpacity: "70", logoUrl: null },
+            { num: "03", title: "Flor de Buenos Aires", cat: "Turismo", sub_es: "Escapadas y turismo tradicional y de lujo, con contactos directos.", sub_pt: "Escapadas turísticas e turismo tradicional e de luxo, com contatos diretos.", sub_en: "Getaways and traditional and luxury tourism, with direct contacts.", url: "https://www.flordebuenosaires.com.ar/link", color: "#E2103F", isDark: false, textColor: "#381A2D", catColor: "#FFFFFF", catBg: "#E2103F", catOpacity: "30", subColor: "#6A3E57", numColor: "#E2103F", logoBg: "#FFFFFF", btnColor: "#E2103F", btnBg: "#FFFFFF", btnOpacity: "90", bgOpacity: "15", borderColor: "#E2103F", borderOpacity: "50", logoUrl: null },
+            { num: "04", title: "La Planterería", cat: "Café - Pastelería - Plantas", sub_es: "La unión entre el café de especialidad, la pastelería y la naturaleza", sub_pt: "A união entre café especial, pastelaria e natureza.", sub_en: "The union between specialty coffee, pastry and nature", url: "https://linkuniversal.github.io/laplantereria", color: "#37671D", isDark: false, textColor: "#FFFFFF", catColor: "#FFFFFF", catBg: "#37671D", catOpacity: "80", subColor: null, numColor: null, logoBg: null, btnColor: null, btnBg: null, btnOpacity: null, bgOpacity: "80", borderColor: null, borderOpacity: null, logoUrl: null },
+            { num: "05", title: "Taller de Costura Mabel (TDCM)", cat: "Fábrica de Ropa", sub_es: "Moldería, corte y confección de básicos en calidad premium.", sub_pt: "Confecção de moldes, corte e costura de básicos em alta qualidade.", sub_en: "Pattern making, cutting and sewing in premium quality.", url: "https://www.tallerdecosturamabel.com.ar/link", color: "#FFFFFF", isDark: false, textColor: "#000000", catColor: "#000000", catBg: "#EEEEF8", catOpacity: "55", subColor: "#2B2B2B", numColor: "#37375A", logoBg: "#FFFFFF", btnColor: "#37375A", btnBg: "#EEEEF8", btnOpacity: "90", bgOpacity: "90", borderColor: "#000000", borderOpacity: "100", logoUrl: null },
+            { num: "06", title: "Amapola", cat: "Servicios florales", sub_es: "Espacios transformados con diseño floral, interiorismo y arquitectura verde", sub_pt: "Espaços transformados com design floral, design de interiores e arquitetura verde.", sub_en: "Spaces transformed with floral design, interior design and green architecture", url: "https://linkuniversal.github.io/amapola/", color: "#A55252", isDark: false, textColor: "#FFFFFF", catColor: null, catBg: "#FBEEEA", catOpacity: null, subColor: null, numColor: "#FBEEEA", logoBg: "#A55252", btnColor: "#FBEEEA", btnBg: "#A55252", btnOpacity: "90", bgOpacity: "95", borderColor: "#FBEEEA", borderOpacity: null, logoUrl: null },
+            { num: "07", title: "Lalelí Bebés", cat: "Fábrica de Ropa - Bebé", sub_es: "Fabricamos ropa para bebés de 0 a 24 meses.", sub_pt: "Fabricamos roupas para bebês de 0 a 24 meses.", sub_en: "We manufacture clothing for babies from 0 to 24 months.", url: "https://linkuniversal.github.io/laleli", color: "#FEF1D7", isDark: false, textColor: "#64676B", catColor: "#FFFFFF", catBg: "#F68634", catOpacity: null, subColor: null, numColor: "#FEF1D7", logoBg: "#F68634", btnColor: "#F68634", btnBg: "#FFFFFF", btnOpacity: null, bgOpacity: "90", borderColor: "#F68634", borderOpacity: null, logoUrl: null },
+            { num: "08", title: "Meraki", cat: "Indumentaria - Deco & Home", sub_es: "Moda, hogar y bienestar espiritual", sub_pt: "Moda, lar e bem-estar espiritual", sub_en: "Fashion, home and spiritual well-being", url: "https://linkuniversal.github.io/meraki/", color: "#C3D6FF", isDark: false, textColor: "#600000", catColor: "#600000", catBg: "#C3D6FF", catOpacity: "50", subColor: null, numColor: "#600000", logoBg: "#C3D6FF", btnColor: "#FFFFFF", btnBg: "#C3D6FF", btnOpacity: null, bgOpacity: "40", borderColor: "#600000", borderOpacity: null, logoUrl: null },
+            { num: "09", title: "Peluquería Alvear", cat: "Peluquería · Turnos", sub_es: "Catálogo tradicional de servicios, galería interactiva y reservas.", sub_pt: "Catálogo de serviços tradicional, galeria interativa e reservas.", sub_en: "Traditional service catalog, interactive gallery and reservations.", url: "https://onceoncegrafica-1111.github.io/peluqueriaalvear/", color: "#8E6847", isDark: false, textColor: "#381A2D", catColor: "#8E6847", catBg: "#8E6847", catOpacity: "16", subColor: "#6A3E57", numColor: "#8E6847", logoBg: "#FFFFFF", btnColor: "#8E6847", btnBg: "#FFFFFF", btnOpacity: "90", bgOpacity: "15", borderColor: "#8E6847", borderOpacity: "50", logoUrl: null },
+            { num: "10", title: "Meal Plans", cat: "Viandas caseras saludables", sub_es: "Comida casera, rica y saludable, ¡lista para toda tu semana!", sub_pt: "Comida caseira, deliciosa e saudável, pronta para a semana toda!", sub_en: "Homemade, delicious and healthy food, ready for your whole week!", url: "https://linkuniversal.github.io/mealplans", color: "#79A13C", isDark: false, textColor: "#FFFFFF", catColor: "#79A13C", catBg: "#FFFFFF", catOpacity: "80", subColor: null, numColor: null, logoBg: null, btnColor: "#79A13C", btnBg: "#FFFFFF", btnOpacity: null, bgOpacity: "100", borderColor: null, borderOpacity: null, logoUrl: null },
+            { num: "11", title: "Fiambrería La Morada", cat: "Fiambrería - Pastas", sub_es: "Para los amantes de las picadas y los quesos, sabores y combinaciones irresistibles", sub_pt: "Para os amantes de petiscos e queijos, sabores e combinações irresistíveis.", sub_en: "For lovers of snacks and cheeses, irresistible flavors and combinations", url: "https://linkuniversal.github.io/fiambrerialamorada/", color: "#40ACF4", isDark: false, textColor: null, catColor: null, catBg: "#FFFFFF", catOpacity: null, subColor: null, numColor: "#FFFFFF", logoBg: "#40ACF4", btnColor: "#FFFFFF", btnBg: "#40ACF4", btnOpacity: null, bgOpacity: null, borderColor: null, borderOpacity: null, logoUrl: null },
+            { num: "12", title: "Dinamyc Gym 2", cat: "Gimnasio profesional", sub_es: "Fuerza, rendimiento y disciplina, los pilares del coaching de Marisol Novi", sub_pt: "Força, desempenho e disciplina: os pilares do método de treino de Marisol Novi.", sub_en: "Strength, performance and discipline, the pillars of Marisol Novi's coaching", url: "https://linkuniversal.github.io/dynamicgym2", color: "#FF4600", isDark: false, textColor: "#000000", catColor: "#FFFFFF", catBg: "#FF4600", catOpacity: null, subColor: null, numColor: null, logoBg: null, btnColor: null, btnBg: null, btnOpacity: null, bgOpacity: null, borderColor: null, borderOpacity: null, logoUrl: null },
+            { num: "13", title: "Alfajores Orense", cat: "Alfajores argentinos", sub_es: "Enlaces directos, historia de la empresa y sabores emblemáticos", sub_pt: "Links diretos, história da empresa e sabores icônicos", sub_en: "Direct links, company history and iconic flavors", url: "https://onceoncegrafica-1111.github.io/orense/", color: "#E8C18C", isDark: true, textColor: "#FFFFFF", catColor: "#E8C18C", catBg: "#E8C18C", catOpacity: "22", subColor: "#CBD5E1", numColor: "#E8C18C", logoBg: "#1E1C1A", btnColor: "#E8C18C", btnBg: "#2A2622", btnOpacity: "80", bgOpacity: "100", borderColor: "#E8C18C", borderOpacity: "70", logoUrl: null },
+            { num: "14", title: "Frimaq Maquinarias", cat: "Industria · Refrigeración", sub_es: "Catálogo industrial de maquinaria y canal de presupuestos.", sub_pt: "Catálogo de máquinas industriais e canal de cotação.", sub_en: "Industrial machinery catalog and quotation channel.", url: "https://onceoncegrafica-1111.github.io/frimaq/", color: "#0284C7", isDark: false, textColor: "#381A2D", catColor: "#0284C7", catBg: "#0284C7", catOpacity: "16", subColor: "#6A3E57", numColor: "#0284C7", logoBg: "#FFFFFF", btnColor: "#0284C7", btnBg: "#FFFFFF", btnOpacity: "90", bgOpacity: "15", borderColor: "#0284C7", borderOpacity: "50", logoUrl: null },
+            { num: "15", title: "Four Seasons MX", cat: "Hotelería", sub_es: "Experiencia inmersiva para turismo premium y hotelería.", sub_pt: "Experiência imersiva para turismo e hotelaria de alto padrão.", sub_en: "Immersive experience for premium tourism and hospitality.", url: "https://onceoncegrafica-1111.github.io/fourseasonsmx/", color: "#244122", isDark: false, textColor: "#381A2D", catColor: "#244122", catBg: "#244122", catOpacity: "16", subColor: "#6A3E57", numColor: "#244122", logoBg: "#FFFFFF", btnColor: "#244122", btnBg: "#FFFFFF", btnOpacity: "90", bgOpacity: "15", borderColor: "#244122", borderOpacity: "50", logoUrl: null },
+            { num: "16", title: "Cristel Extensions", cat: "Hair Studio · Extensiones", sub_es: "Técnica rusa de nanocápsulas invisibles y cabello 100% virgen de origen eslavo.", sub_pt: "Técnica russa de nanocápsulas invisíveis e cabelo 100% virgem de origem eslava.", sub_en: "Russian technique of invisible nanocapsules and 100% virgin hair of Slavic origin.", url: "https://cristelextensions.github.io/link/", color: "#D4AF37", isDark: true, textColor: "#FFFFFF", catColor: "#D4AF37", catBg: "#D4AF37", catOpacity: "22", subColor: "#CBD5E1", numColor: "#D4AF37", logoBg: "#1F1D15", btnColor: "#D4AF37", btnBg: "#2A271C", btnOpacity: "80", bgOpacity: "100", borderColor: "#D4AF37", borderOpacity: "70", logoUrl: null }
+        ];
+
+        const CLIENTS_CACHE_KEY = 'cp_cached_clients_v4';
+        let currentProjects = (() => {
+            try {
+                const cached = localStorage.getItem(CLIENTS_CACHE_KEY);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return FALLBACK_PROJECTS;
+        })();
+
+        let activeLang = 'es';
+
+        function hexToRgb(hex) {
+            let clean = (hex || '#FC5992').replace('#', '').trim();
+            if (clean.length === 3) clean = clean.split('').map(x => x + x).join('');
+            if (clean.length >= 6) clean = clean.substring(0, 6);
+            const n = parseInt(clean, 16);
+            if (isNaN(n)) return { r: 252, g: 89, b: 146 };
+            return {
+                r: (n >> 16) & 255,
+                g: (n >> 8) & 255,
+                b: n & 255
+            };
+        }
+
+        function formatHexColor(val) {
+            if (!val) return null;
+            let c = String(val).trim();
+            if (!c.startsWith('#') && !c.startsWith('rgb') && !c.startsWith('hsl')) {
+                if (/^[0-9A-Fa-f]{3,8}$/.test(c)) c = '#' + c;
+            }
+            return c;
+        }
+
+        function parseOpacityValue(val, defaultVal = null) {
+            if (val === null || val === undefined || val === '') return defaultVal;
+            const raw = String(val).trim();
+            if (raw.startsWith('#')) return defaultVal;
+            let clean = raw.replace('%', '').trim().replace(',', '.');
+            let parsed = parseFloat(clean);
+            if (isNaN(parsed)) return defaultVal;
+            if (parsed > 1) parsed = parsed / 100;
+            return Math.min(Math.max(parsed, 0), 1);
+        }
+
+        function applyAlphaToHex(hexStr, alpha) {
+            if (!hexStr) return `rgba(0, 0, 0, ${alpha})`;
+            if (hexStr.startsWith('rgba') || hexStr.startsWith('hsla')) return hexStr;
+            if (hexStr.startsWith('rgb(')) return hexStr.replace('rgb(', 'rgba(').replace(')', `, ${alpha})`);
+            const { r, g, b } = hexToRgb(hexStr);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        function isWhiteColor(c) {
+            if (!c) return false;
+            const clean = String(c).trim().toLowerCase();
+            return clean === '#fff' || clean === '#ffffff' || clean === 'white';
+        }
+
+        /* =========================================================
+           SPOTLIGHT LIGERO SIN RECALCULAR LAYOUT NI FORZAR 3D
+           ========================================================= */
+        function bindInteractiveVitality() {
+            const cards = document.querySelectorAll('.software-card-item');
+            const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+            cards.forEach(card => {
+                if (!isTouch) {
+                    card.addEventListener('pointerenter', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                    }, { passive: true });
+                } else {
+                    card.addEventListener('touchstart', (e) => {
+                        const touch = e.touches[0];
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', `${touch.clientX - rect.left}px`);
+                        card.style.setProperty('--mouse-y', `${touch.clientY - rect.top}px`);
+                        card.classList.add('is-touched');
+                    }, { passive: true });
+
+                    card.addEventListener('touchend', () => {
+                        setTimeout(() => { card.classList.remove('is-touched'); }, 300);
+                    }, { passive: true });
+
+                    card.addEventListener('touchcancel', () => {
+                        card.classList.remove('is-touched');
+                    }, { passive: true });
+                }
+            });
+        }
+
+        /* =========================================================
+           RENDERIZADO VISUAL ELEVADO
+           ========================================================= */
+        function renderCards(lang) {
+            const container = document.getElementById('cardsListContainer');
+            if (!container) return;
+
+            const t = TRANSLATIONS[lang] || TRANSLATIONS.es;
+            let html = '';
+
+            currentProjects.forEach((item, index) => {
+                const hex = formatHexColor(item.color) || '#FC5992';
+                const { r, g, b } = hexToRgb(hex);
+
+                let subText = item.sub_es;
+                if (lang === 'pt') subText = item.sub_pt || item.sub_es;
+                if (lang === 'en') subText = item.sub_en || item.sub_es;
+
+                const categoryText = getLocalizedCategory(item.cat, lang);
+
+                // TRANSPARENCIAS Y BORDES
+                const bgOpacity = parseOpacityValue(item.bgOpacity, null);
+                const borderCustom = formatHexColor(item.borderColor);
+                const borderOpacity = parseOpacityValue(item.borderOpacity, 1);
+
+                // TIPOGRAFÍA (con protección por si hay texto blanco sin fondo sólido)
+                let nameColor = formatHexColor(item.textColor) || (item.isDark ? '#FFFFFF' : 'var(--text-main)');
+                let tagColor = formatHexColor(item.subColor) || (item.textColor ? formatHexColor(item.textColor) : (item.isDark ? '#CBD5E1' : 'var(--text-muted)'));
+                if (!item.isDark && isWhiteColor(nameColor) && (bgOpacity === null || bgOpacity < 0.45)) {
+                    nameColor = '#381A2D';
+                    if (isWhiteColor(tagColor)) tagColor = '#6A3E57';
+                }
+
+                // CATEGORÍA
+                const catTextColor = formatHexColor(item.catColor) || hex;
+                const catBgBase = formatHexColor(item.catBg) || hex;
+                const catOpacity = parseOpacityValue(item.catOpacity, item.catBg ? 0.95 : (item.isDark ? 0.22 : 0.14));
+                const catBgFinal = applyAlphaToHex(catBgBase, catOpacity);
+                const catBorderFinal = formatHexColor(item.catColor) ? applyAlphaToHex(formatHexColor(item.catColor), 0.5) : applyAlphaToHex(hex, item.isDark ? 0.45 : 0.35);
+
+                // RECUADRO DE NÚMERO (protección contra blanco sobre blanco)
+                const logoBoxIconColor = formatHexColor(item.numColor) || hex;
+                const logoBoxBgBase = formatHexColor(item.logoBg) || (item.isDark ? '#14161E' : (isWhiteColor(logoBoxIconColor) ? hex : '#FFFFFF'));
+                const logoBoxBorderColor = formatHexColor(item.logoBorder) || applyAlphaToHex(hex, item.isDark ? 0.45 : 0.40);
+
+                // BOTÓN SUGESTIVO TÁCTIL (protección contra blanco sobre blanco)
+                const btnIconColor = formatHexColor(item.btnColor) || hex;
+                const btnBgBase = formatHexColor(item.btnBg) || (item.isDark ? '#1C1F28' : (isWhiteColor(btnIconColor) ? hex : '#FFFFFF'));
+                const btnOpacity = parseOpacityValue(item.btnOpacity, item.isDark ? 0.35 : 0.95);
+                const btnBgFinal = applyAlphaToHex(btnBgBase, btnOpacity);
+                const btnBorderFinal = applyAlphaToHex(btnIconColor, 0.45);
+
+                let finalBorder, finalBorderLeft;
+                if (borderCustom) {
+                    finalBorder = borderOpacity < 1 ? applyAlphaToHex(borderCustom, borderOpacity) : borderCustom;
+                    finalBorderLeft = borderCustom;
+                } else {
+                    finalBorder = item.isDark ? applyAlphaToHex(hex, borderOpacity < 1 ? borderOpacity : 0.65) : applyAlphaToHex(hex, borderOpacity < 1 ? borderOpacity : 0.40);
+                    finalBorderLeft = hex;
+                }
+
+                let cardStyle;
+                if (item.isDark) {
+                    let darkBg = `linear-gradient(135deg, #0C0E12 0%, #171A22 100%)`;
+                    if (bgOpacity !== null) {
+                        darkBg = `linear-gradient(135deg, rgba(12, 14, 18, ${bgOpacity}) 0%, rgba(23, 26, 34, ${bgOpacity}) 100%)`;
+                    }
+                    cardStyle = `--card-accent-rgb: ${r}, ${g}, ${b}; background: ${darkBg}; border: 1.6px solid ${finalBorder}; border-left: 5px solid ${finalBorderLeft}; color: #FFFFFF; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(${r}, ${g}, ${b}, 0.16);`;
+                } else {
+                    let lightBg = `linear-gradient(135deg, rgba(${r}, ${g}, ${b}, 0.06) 0%, rgba(${r}, ${g}, ${b}, 0.15) 100%)`;
+                    if (bgOpacity !== null) {
+                        lightBg = `linear-gradient(135deg, rgba(${r}, ${g}, ${b}, ${(bgOpacity * 0.4).toFixed(3)}) 0%, rgba(${r}, ${g}, ${b}, ${bgOpacity.toFixed(3)}) 100%)`;
+                    }
+                    cardStyle = `--card-accent-rgb: ${r}, ${g}, ${b}; background: ${lightBg}; border: 1.6px solid ${finalBorder}; border-left: 5px solid ${finalBorderLeft};`;
+                }
+
+                const logoBoxStyle = `background: ${logoBoxBgBase}; border-color: ${logoBoxBorderColor};`;
+                const catCornerStyle = `background: ${catBgFinal}; color: ${catTextColor}; border-color: ${catBorderFinal};`;
+                const tagStyle = `color: ${tagColor};`;
+                const nameStyle = `color: ${nameColor};`;
+                const touchBtnStyle = `color: ${btnIconColor}; background: ${btnBgFinal}; border-color: ${btnBorderFinal};`;
+
+                const brandLogoHtml = getBrandLogoHtml(item, logoBoxIconColor, index);
+
+                html += `
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="software-card-item" style="${cardStyle}">
+                    <!-- Ficha categoría anclada al ángulo superior derecho -->
+                    <span class="soft-cat-badge-corner" style="${catCornerStyle}">${escapeHtml(categoryText)}</span>
+
+                    <div class="soft-left">
+                        <!-- Recuadro Numérico de Precisión -->
+                        <div class="project-logo-box" style="${logoBoxStyle}">
+                            ${brandLogoHtml}
+                        </div>
+                        <div class="soft-meta">
+                            <span class="soft-name" style="${nameStyle}">${escapeHtml(item.title)}</span>
+                            <span class="soft-tag" style="${tagStyle}">${escapeHtml(subText)}</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón sugestivo táctil -->
+                    <span class="suggestive-touch-btn" style="${touchBtnStyle}" title="${escapeHtml(t.view_web)}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </span>
+                </a>
+                `;
+            });
+
+            container.innerHTML = html;
+            bindInteractiveVitality();
+        }
+
+        /* =========================================================
+           2. CONEXIÓN INTELIGENTE CON GOOGLE SHEETS (SWR SIN PARPADEO)
+           ========================================================= */
+        const SHEET_ID = '12WChaJERJOmnyB6K3IMgpB6lYxDrYBvWR9OToha6do4';
+
+        async function initGoogleSheetsConnection() {
+            try {
+                const endpoint = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0&headers=1&t=${Date.now()}`;
+                const response = await fetch(endpoint, { cache: 'no-store' });
+                if (response.ok) {
+                    const rawText = await response.text();
+                    const jsonStart = rawText.indexOf('{');
+                    const jsonEnd = rawText.lastIndexOf('}');
+                    if (jsonStart !== -1 && jsonEnd !== -1) {
+                        const payload = JSON.parse(rawText.substring(jsonStart, jsonEnd + 1));
+                        if (payload.table && payload.table.rows && payload.table.rows.length > 0) {
+                            const colMap = {};
+                            if (payload.table.cols) {
+                                payload.table.cols.forEach((colObj, idx) => {
+                                    if (colObj && colObj.label) {
+                                        colMap[colObj.label.toLowerCase().trim()] = idx;
+                                    }
+                                });
+                            }
+
+                            const loaded = [];
+                            payload.table.rows.forEach((row, index) => {
+                                if (!row || !row.c) return;
+
+                                const getVal = (col) => {
+                                    if (col === undefined || col < 0 || col >= row.c.length) return '';
+                                    const cell = row.c[col];
+                                    if (!cell) return '';
+                                    const val = (cell.v !== null && cell.v !== undefined) ? cell.v : (cell.f || '');
+                                    return String(val).trim();
+                                };
+
+                                const getByHeader = (name, fallbackIdx) => {
+                                    const cleanName = name.toLowerCase().trim();
+                                    if (colMap[cleanName] !== undefined) return getVal(colMap[cleanName]);
+                                    return getVal(fallbackIdx);
+                                };
+
+                                const num = getByHeader('numero', 0);
+                                const title = getByHeader('titulo', 1);
+                                if (!title) return;
+
+                                // Columna opcional Estado (col 23): si dice NO / INACTIVO se oculta sin borrar la fila
+                                const estadoVal = (colMap['estado'] !== undefined ? getVal(colMap['estado']) : getVal(23)).toUpperCase();
+                                if (estadoVal === 'NO' || estadoVal === 'INACTIVO') return;
+
+                                let urlVal = getByHeader('url', 6);
+                                const isRealUrl = urlVal && !urlVal.includes(' ') && (urlVal.startsWith('http://') || urlVal.startsWith('https://') || urlVal.includes('.'));
+
+                                if (isRealUrl) {
+                                    if (!urlVal.startsWith('http://') && !urlVal.startsWith('https://') && !urlVal.startsWith('#')) {
+                                        urlVal = 'https://' + urlVal;
+                                    }
+                                } else {
+                                    const fallbackItem = currentProjects.find(p =>
+                                        p.title.toLowerCase().trim() === title.toLowerCase().trim() ||
+                                        p.num === (num ? num.padStart(2, '0') : String(index + 1).padStart(2, '0'))
+                                    );
+                                    urlVal = fallbackItem ? fallbackItem.url : (urlVal && urlVal.startsWith('#') ? urlVal : '#');
+                                }
+
+                                const isDarkVal = getByHeader('modo_oscuro', 8).toUpperCase();
+
+                                loaded.push({
+                                    num: num ? num.padStart(2, '0') : String(index + 1).padStart(2, '0'),
+                                    title: title,
+                                    cat: getByHeader('categoria', 2),
+                                    sub_es: getByHeader('subtitulo_es', 3),
+                                    sub_pt: getByHeader('subtitulo_pt', 4) || getByHeader('subtitulo_es', 3),
+                                    sub_en: getByHeader('subtitulo_en', 5) || getByHeader('subtitulo_es', 3),
+                                    url: urlVal || '#',
+                                    color: getByHeader('color_hex', 7) || '#FC5992',
+                                    isDark: (isDarkVal === 'SI' || isDarkVal === 'YES'),
+                                    textColor: getByHeader('color_texto', 9) || null,
+                                    catColor: getByHeader('color_categoria', 10) || null,
+                                    catBg: getByHeader('fondo_categoria', 11) || null,
+                                    catOpacity: getByHeader('transparencia_categoria', 12) || null,
+                                    subColor: getByHeader('color_subtitulo', 13) || null,
+                                    numColor: getByHeader('color_logo', 14) || getByHeader('color_numero', 14) || null,
+                                    logoBg: getByHeader('fondo_logo', 15) || null,
+                                    btnColor: getByHeader('color_boton', 16) || null,
+                                    btnBg: getByHeader('fondo_boton', 17) || null,
+                                    btnOpacity: getByHeader('transparencia_boton', 18) || null,
+                                    bgOpacity: getByHeader('transparencia_fondo', 19) || null,
+                                    borderColor: getByHeader('color_borde', 20) || null,
+                                    borderOpacity: getByHeader('transparencia_borde', 21) || null,
+                                    logoUrl: getByHeader('logo_url', 22) || null
+                                });
+                            });
+
+                            if (loaded.length > 0) {
+                                const prevSig = JSON.stringify(currentProjects);
+                                const nextSig = JSON.stringify(loaded);
+                                if (prevSig !== nextSig) {
+                                    currentProjects = loaded;
+                                    try { localStorage.setItem(CLIENTS_CACHE_KEY, nextSig); } catch (e) {}
+                                    renderCards(activeLang);
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (err) {}
+        }
+
+        /* GESTOR DE IDIOMAS */
+        function setLanguage(lang, silent = false) {
+            if (!silent) {
+                triggerHapticFeedback();
+            }
+            activeLang = lang;
+            const data = TRANSLATIONS[lang] || TRANSLATIONS.es;
+
+            document.getElementById('uiLangHintText').innerText = data.langHint;
+            document.querySelector('.brand-title').innerHTML = `${data.title_prefix}<span>${data.title_highlight}</span>`;
+            document.getElementById('uiSubtitle').innerHTML = data.subtitle;
+            document.getElementById('t_sec_title').innerText = data.sec_title;
+
+            document.getElementById('uiBtnCta').innerText = data.btn_cta;
+            const backBtn = document.getElementById('uiBackHub');
+            backBtn.innerText = data.back_hub;
+            backBtn.href = CARO_CONFIG.instagramUrl;
+            document.getElementById('uiFooterBadge').innerText = data.footer_badge;
+
+            const wspBase = "https://wa.me/5491131354533?text=";
+            document.getElementById('btnWspCta').href = wspBase + encodeURIComponent(data.wsp_msg);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if (lang === 'es') document.getElementById('btnLangEs').classList.add('active');
+            if (lang === 'pt') document.getElementById('btnLangPt').classList.add('active');
+            if (lang === 'en') document.getElementById('btnLangEn').classList.add('active');
+
+            renderCards(lang);
+
+            try {
+                localStorage.setItem('cp_preferred_lang', lang);
+            } catch (e) {}
+        }
+
+        /* INICIALIZACIÓN */
+        window.addEventListener('DOMContentLoaded', () => {
+            let savedLang = 'es';
+            try {
+                savedLang = localStorage.getItem('cp_preferred_lang') || 'es';
+            } catch (e) {}
+
+            activeLang = savedLang;
+            setLanguage(savedLang, true);
+
+            initGoogleSheetsConnection();
+        });
+    </script>
+</body>
+</html>
